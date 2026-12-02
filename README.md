@@ -4,6 +4,18 @@ A 3D electronics bench simulator for Raspberry Pi, Arduino, ESP32 and Pico proje
 
 Place boards and parts on a mat, wire them pin to pin, write code for each board, and press **Run** to simulate it. You can watch LEDs, motors, displays and sensors react, and check voltages on every net.
 
+![Flight Bench with a Raspberry Pi 5 project on the 3D bench](docs/media/bench-3d.png)
+
+![Orbiting a wired Arduino Uno and ESC project, then switching to the detailed 2D view](docs/media/demo-bench.gif)
+
+| 3D bench | Detailed 2D view |
+|---|---|
+| ![Mega quad motor test in 3D](docs/media/quad-3d.png) | ![The same project in the detailed 2D view](docs/media/detailed-2d.png) |
+| **2D schematic** | **Start screen** |
+| ![Simple 2D schematic](docs/media/schematic-2d.png) | ![Start screen with templates](docs/media/home.png) |
+
+Videos: [bench tour (MP4)](docs/media/demo-bench.mp4) · [quad motor test (MP4)](docs/media/demo-quad.mp4)
+
 ## Run it
 
 Open `index.html` in a modern desktop browser (Chrome, Edge, Firefox or Safari). It needs an internet connection the first time, to load three.js and the fonts.
@@ -56,6 +68,8 @@ Then open Flight Bench (GitHub Pages or `index.html`) and reload the page. The b
 Add other sites with `FLIGHTBENCH_ORIGINS`.
 
 ## Building
+
+- **Demo media:** **Actions › Demo media › Run workflow** recaptures the screenshots and clips in `docs/media` with `tools/capture.js`.
 
 - **Release:** push a tag such as `v1.0.1`. The **Windows release** GitHub Action builds the installer and the portable exe and attaches them to a new release.
 - **Test build:** **Actions › Windows release › Run workflow** builds without releasing. The exe files are attached to the run.
