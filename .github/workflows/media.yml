@@ -3,6 +3,9 @@ name: Demo media
 # Captures the README screenshots and demo clips in headless Chromium. Run it from the Actions tab.
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -27,7 +30,12 @@ jobs:
             ffmpeg -loglevel error -y -i "$f" -vf "fps=12,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer" "$n.gif"
           done
           ls -la
-      - uses: actions/upload-artifact@v4
-        with:
-          name: demo-media
-          path: media/*
+      - name: Commit to docs/media
+        run: |
+          mkdir -p docs/media
+          cp media/*.png media/*.gif media/*.mp4 docs/media/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/media
+          git commit -m "Update demo screenshots and clips" || echo "No changes"
+          git push
