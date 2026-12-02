@@ -24,7 +24,10 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         working-directory: desktop
         shell: bash
-        run: npm version --no-git-tag-version "${GITHUB_REF_NAME#v}"
+        run: |
+          # Accepts v1.0.0, v.1.0.0 or 1.0.0
+          ver=$(echo "$GITHUB_REF_NAME" | sed -E 's/^[vV]?\.?//')
+          npm version --no-git-tag-version --allow-same-version "$ver"
 
       - name: Install
         working-directory: desktop
