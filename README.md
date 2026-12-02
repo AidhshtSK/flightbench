@@ -23,11 +23,46 @@ To host it, turn on **GitHub Pages** for this repository (Settings › Pages ›
   - plain-text connection report
 - **Projects:** multiple project tabs, autosave in the browser, and save and open as files.
 
+## Windows app
+
+Download **FlightBench-Setup-x.y.z.exe** (installer) or **FlightBench-x.y.z-portable.exe** (no install) from the [Releases](../../releases) page.
+
+- The app bundles three.js, so it starts without an internet connection. Without a connection the fonts fall back to system fonts.
+- The app isn't code-signed, so Windows SmartScreen may warn on first run. Choose **More info › Run anyway**.
+
+### Assistant through your own Claude Code
+
+The Assistant panel and the **Analysis** button run through the [Claude Code](https://claude.com/claude-code) CLI already installed on your computer, signed in with your own account:
+
+1. Install Claude Code, open a terminal, run `claude` once and sign in.
+2. Start Flight Bench and use the Assistant panel as normal.
+
+Each request runs `claude -p` in an empty temporary folder with Claude Code's file, shell and web tools turned off. It can only reply with text, and Flight Bench applies the changes itself. If `claude` isn't on your PATH, set the `FLIGHTBENCH_CLAUDE` environment variable to its full path, for example `C:\Users\you\.local\bin\claude.exe`.
+
+### Using Claude Code from the browser version
+
+Run the bridge on the same computer, which needs Node.js 18 or newer:
+
+```
+node bridge/flightbench-bridge.js
+```
+
+Then open Flight Bench (GitHub Pages or `index.html`) and reload the page. The bridge listens only on `127.0.0.1:8787` and only answers these pages:
+
+- this repository's GitHub Pages site
+- local files
+- `localhost`
+
+Add other sites with `FLIGHTBENCH_ORIGINS`.
+
+## Building
+
+- **Release:** push a tag such as `v1.0.1`. The **Windows release** GitHub Action builds the installer and the portable exe and attaches them to a new release.
+- **Test build:** **Actions › Windows release › Run workflow** builds without releasing. The exe files are attached to the run.
+- **Run locally:** `cd desktop && npm install && npm start`.
+
 ## Features that only work on claude.ai
 
-The page was built as a claude.ai artifact. These features use claude.ai's runtime and turn themselves off when the page is opened anywhere else:
+The page was built as a claude.ai artifact. **Save to account** and **Open from account** use claude.ai's storage and turn themselves off anywhere else.
 
-- the Assistant panel and the **Analysis** button
-- **Save to account** and **Open from account**
-
-Everything else works in any browser. Saving to your computer uses a normal browser download.
+The assistant works on claude.ai, in the Windows app, and in a browser that has the bridge running. Everything else works in any browser, and saving to your computer uses a normal browser download.

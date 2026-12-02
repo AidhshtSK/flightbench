@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="claude-shim.js"></script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -5488,7 +5489,7 @@ $('#aiTier').value=prefs.tier;$('#aiTier').addEventListener('change',e=>{prefs.t
 setAi(false,'Connecting to the assistant…');
 (async()=>{let s=null;try{s=window.claude&&window.claude.use?await window.claude.use('sample'):null;}catch(e){}
   if(s){sample=s;try{const lim=await s.limits();aiMode=lim&&lim.tools?'tools':'json';}catch(e){aiMode='json';}setAi(false,'');}
-  else setAi(false,'The assistant is not reachable in this view. Everything else works by hand.');
+  else setAi(false,'The assistant needs Claude Code. Use the Flight Bench desktop app, or run “node bridge/flightbench-bridge.js” on this computer and reload. Everything else works by hand.');
   try{downloads=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){downloads=null;}})();
 const GREET='I can place and wire parts, design parts that are not built in (they are added to Parts under Custom), write and edit project files, and run the simulation to test code. What are we building?';
 addMsg('ai',GREET);renderSugg();

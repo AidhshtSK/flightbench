@@ -1,0 +1,36 @@
+{
+  "name": "flight-bench",
+  "productName": "Flight Bench",
+  "version": "1.0.0",
+  "description": "3D electronics bench simulator for Raspberry Pi, Arduino, ESP32 and Pico, with an assistant that runs through your own Claude Code.",
+  "author": "AidhshtSK",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.aidhshtsk.flightbench",
+    "productName": "Flight Bench",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "claude-core.js", "app/**/*"],
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "FlightBench-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "FlightBench-${version}-portable.${ext}"
+    }
+  }
+}
