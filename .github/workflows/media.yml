@@ -1,0 +1,33 @@
+name: Demo media
+
+# Captures the README screenshots and demo clips in headless Chromium. Run it from the Actions tab.
+on: workflow_dispatch
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Capture
+        run: node tools/capture.js media
+      - name: Make GIFs and MP4s
+        run: |
+          sudo apt-get install -y ffmpeg >/dev/null
+          cd media
+          for f in *.webm; do
+            n="${f%.webm}"
+            ffmpeg -loglevel error -y -i "$f" -c:v libx264 -pix_fmt yuv420p -crf 26 -preset veryfast -movflags +faststart "$n.mp4"
+            ffmpeg -loglevel error -y -i "$f" -vf "fps=12,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer" "$n.gif"
+          done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-media
+          path: media/*
